@@ -22,7 +22,7 @@ If the app is closed, the command opens it in the background. Playback commands 
 | Command | Does |
 | --- | --- |
 | `amazonmusic status --json` | Running, healthy, signed in, open page path |
-| `amazonmusic track show --json` | Title, artist, album, position, duration, play/like/shuffle/repeat |
+| `amazonmusic track show --json` | Title, artist, album, artwork URL, position, duration, play/like/shuffle/repeat |
 | `amazonmusic queue list [--limit N --offset N] --json` | Up Next with ids |
 | `amazonmusic player play\|pause\|toggle\|next\|previous` | Transport |
 | `amazonmusic player seek --seconds 90` | Jump within the track |

@@ -96,7 +96,7 @@ The app binary doubles as a CLI, `amazonmusic`. It talks to the running app over
 | Command | Type | What it does |
 | --- | --- | --- |
 | `status` | read | App running, bridge healthy, signed in, open page path |
-| `track show` | read | Title, artist, album, position, duration, play, like, shuffle, repeat |
+| `track show` | read | Title, artist, album, artwork URL, position, duration, play, like, shuffle, repeat |
 | `queue list [--limit N --offset N]` | read | Up Next queue; ids work with `queue play` |
 | `player play` / `pause` / `toggle` | write | Start, pause, toggle |
 | `player next` / `previous` | write | Skip |

@@ -7,7 +7,7 @@ nonisolated enum AgentCommands {
     static let all: [AgentCommand] = [
         AgentCommand(name: "status", summary: "Show whether the app runs, the bridge is healthy and signed in, and the open page path.",
                      example: "amazonmusic status --json", readOnly: true) { _, ctx in statusJSON(ctx) },
-        AgentCommand(name: "track show", summary: "Show the current track: title, artist, album, position, duration, play, like, shuffle, repeat.",
+        AgentCommand(name: "track show", summary: "Show the current track: title, artist, album, artwork URL, position, duration, play, like, shuffle, repeat.",
                      example: "amazonmusic track show --json", readOnly: true) { _, ctx in trackJSON(ctx.player) },
         AgentCommand(name: "queue list", summary: "List the Up Next queue (ids work with `queue play`).",
                      params: [.init(name: "limit", kind: .integer, help: "at most this many (default 50)"),
@@ -114,6 +114,7 @@ nonisolated enum AgentCommands {
         let t = p.track
         let position: Any = p.position == nil ? NSNull() : p.interpolatedPosition(at: Date())
         return ["hasTrack": t != nil, "title": t?.title ?? NSNull(), "artist": t?.artist ?? NSNull(), "album": t?.album ?? NSNull(),
+                "artworkURL": t?.artworkURL?.absoluteString ?? NSNull(),
                 "position": position, "duration": t?.duration ?? NSNull(), "isPlaying": p.isPlaying,
                 "liked": p.isLiked ?? NSNull(), "shuffle": p.isShuffled ?? NSNull(), "repeat": p.repeatMode?.rawValue ?? NSNull(),
                 "healthy": p.bridgeHealthy]

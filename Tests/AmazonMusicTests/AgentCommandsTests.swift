@@ -52,7 +52,7 @@ struct AgentCommandsTests {
         let r = await call("track show")
         let t = r["result"] as? JSONObject
         #expect(r["ok"] as? Bool == true)
-        for key in ["hasTrack", "title", "artist", "album", "position", "duration", "isPlaying", "liked", "shuffle", "repeat", "healthy"] {
+        for key in ["hasTrack", "title", "artist", "album", "artworkURL", "position", "duration", "isPlaying", "liked", "shuffle", "repeat", "healthy"] {
             #expect(t?[key] != nil, "missing \(key)")
         }
         #expect(t?["isPlaying"] as? Bool == true)
